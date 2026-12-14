@@ -218,8 +218,10 @@ rules:
   - { id: hold-deploy, tool: deploy_production, action: require_approval }
 EOF
 
-npx mcp-guard --config pp.config.yaml -- node my-mcp-server.js
+npx mcp-guard --config pp.config.yaml --approval-port 3100 -- node my-mcp-server.js
 ```
+
+Open the full URL printed at startup in a browser on the same machine. Keep it private because it contains the access token. Without `--approval-port`, this local example returns a held response for `deploy_production` without queuing it for review.
 
 `npx @permission-protocol/mcp-guard init` (without `--preset`) does this for an MCP server already configured in Claude Code or Cursor: it connects to Permission Protocol, wraps the server you pick (the client config is copied aside first), writes a policy that holds one tool, and holds a test call for your first signature. With `--preset coding-agent` in a Claude Code project, init sets up the hook and wraps a server only when `--server <name>` names one. The client then starts the guard with `npx -y @permission-protocol/mcp-guard@<this version>`; init checks that command reports this version before changing anything. To start it another way (a project install, a source checkout), pass `--wrap-launcher "<command>"`, for example `--wrap-launcher "node <checkout>/bin/mcp-guard"`: words are split on spaces, double quotes group a path with spaces, and the client runs it without a shell.
 
